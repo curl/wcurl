@@ -196,7 +196,7 @@ testUrlStartingWithDash()
     url='-example.com'
     ret=$(${WCURL_CMD} ${url} 2>&1)
     assertFalse "Verify whether 'wcurl' considers an URL starting with '-' as an option" "$?"
-    assertEquals "${ret}" "Unknown option: '-example.com'."
+    assertEquals "Verify whether 'wcurl' considers an URL starting with '-' as an option and displays an error message" "Unknown option: '-example.com'." "${ret}"
 }
 
 testOutputFileName()
@@ -285,14 +285,14 @@ testUrlDecodingBackslashes()
 {
     url='example.com/filename%5Cwith%2Fbackslashes%5c%2f'
     ret=$(${WCURL_CMD} ${url} 2>&1 | tr '\n' ' ')
-    assertContains "Verify whether 'wcurl' successfully uses the default filename when the URL ends with a slash" "${ret}" '--output filename%5Cwith%2Fbackslashes%5c%2f'
+    assertContains "Verify whether 'wcurl' does not decode percent-encoded backslashes and slashes" "${ret}" '--output filename%5Cwith%2Fbackslashes%5c%2f'
 }
 
 testUrlDecodingColon()
 {
     url='example.com/filename%3Awith%3Acolons%3a'
     ret=$(${WCURL_CMD} ${url} 2>&1 | tr '\n' ' ')
-    assertContains "Verify whether 'wcurl' successfully uses the default filename when the URL ends with a slash" "${ret}" '--output filename%3Awith%3Acolons%3a'
+    assertContains "Verify whether 'wcurl' does not decode percent-encoded colons" "${ret}" '--output filename%3Awith%3Acolons%3a'
 }
 
 testUrlDecodingDel()
@@ -306,7 +306,7 @@ testUrlEncodeColon()
 {
     url='example.com/filename:with:colons:'
     ret=$(${WCURL_CMD} ${url} 2>&1 | tr '\n' ' ')
-    assertContains "Verify whether 'wcurl' successfully uses the default filename when the URL ends with a slash" "${ret}" '--output filename%3Awith%3Acolons%3A'
+    assertContains "Verify whether 'wcurl' percent-encodes colons in the default output filename" "${ret}" '--output filename%3Awith%3Acolons%3A'
 }
 
 testUrlAllowColonWhenOutput()
