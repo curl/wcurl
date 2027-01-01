@@ -40,6 +40,7 @@ SPDX-License-Identifier: curl
 ## [v2025.11.04]
  * Fix CVE-2025-11563: Do not percent-decode `/` and `\` in output file name to
    avoid path traversal.
+   Erratum: this fix was incomplete; see v2025.11.09 for the working fix.
  * Fix typos reported by pyspelling.
  * Multiple improvements to GitHub Actions.
 
